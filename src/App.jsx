@@ -14,10 +14,8 @@ import {
   Layers3,
   Linkedin,
   Mail,
-  MapPin,
   Menu,
   Server,
-  Sparkles,
   X,
 } from "lucide-react";
 
@@ -25,7 +23,7 @@ const profile = {
   email: "alijafari98.mail@gmail.com",
   github: "https://github.com/iamalijafari",
   linkedin: "https://www.linkedin.com/in/iamalijafari",
-  resume: "/assets/Ali_Jafari_Resume_ATS.pdf",
+  resume: "/assets/Ali_Jafari_Resume_ATS.pdf?v=ff975854",
 };
 
 const navigation = [
@@ -34,6 +32,7 @@ const navigation = [
   ["Projects", "projects"],
   ["Skills", "skills"],
   ["Credentials", "credentials"],
+  ["Contact", "contact"],
 ];
 
 const impact = [
@@ -52,6 +51,7 @@ const experience = [
     achievements: [
       "Led a government tax-service integration and delivered 10+ production API endpoints.",
       "Reduced a timeout-prone process from 90 seconds to 20 seconds through SQL optimization and parallelization.",
+      "Worked with infrastructure engineers to halve logical database reads for a paginated query.",
       "Mentor engineers through code reviews, onboarding, and maintainability-focused refactoring.",
     ],
   },
@@ -63,7 +63,6 @@ const experience = [
       "Built and maintained ASP.NET Core APIs and high-volume data access for complex enterprise workflows.",
     achievements: [
       "Optimized SQL Server and Dapper-based data access for performance and reliability.",
-      "Partnered with infrastructure engineers to cut logical database reads by 50%.",
       "Resolved production issues across large customer databases and modernized legacy services.",
     ],
   },
@@ -223,7 +222,7 @@ function Reveal({ children, className = "", delay = 0 }) {
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+      initial={reduceMotion ? false : { opacity: 0.85, y: 10 }}
       whileInView={reduceMotion ? {} : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
@@ -256,11 +255,23 @@ function Header() {
 
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth >= 900) setOpen(false);
+      if (window.innerWidth > 900) setOpen(false);
     };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const escape = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        document.querySelector(".menu-button")?.focus();
+      }
+    };
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [open]);
 
   const closeMenu = () => setOpen(false);
 
@@ -272,7 +283,7 @@ function Header() {
           <strong>Ali Jafari</strong>
         </a>
 
-        <nav className={open ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
+        <nav id="mobile-navigation" className={open ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
           {navigation.map(([label, id]) => (
             <a key={id} href={`#${id}`} onClick={closeMenu}>
               {label}
@@ -290,7 +301,10 @@ function Header() {
           aria-expanded={open}
           aria-controls="mobile-navigation"
           aria-label={open ? "Close navigation" : "Open navigation"}
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => {
+            if (!open) requestAnimationFrame(() => document.querySelector("#mobile-navigation a")?.focus());
+            setOpen((value) => !value);
+          }}
         >
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
@@ -300,108 +314,29 @@ function Header() {
 }
 
 function Hero() {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <section id="home" className="hero">
-      <div className="hero-grid" aria-hidden="true" />
-      <div className="hero-glow hero-glow-one" aria-hidden="true" />
-      <div className="hero-glow hero-glow-two" aria-hidden="true" />
-
+    <section id="home" className="hero" aria-labelledby="name">
       <div className="container hero-layout">
-        <motion.div
-          className="hero-copy"
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-          animate={reduceMotion ? {} : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="availability">
-            <span />
-            Open to backend engineering opportunities in Ireland
-          </div>
-
-          <p className="hero-kicker">Senior Backend Engineer · .NET</p>
-          <h1>
-            I build .NET APIs for
-            <span> financial software.</span>
-          </h1>
-          <p className="hero-summary">
-            I’m Ali Jafari, a backend engineer with 5+ years at Chargoon. I use
-            C#, ASP.NET Core and SQL Server to help accountants validate accounts,
-            process large datasets and close the books at year-end.
-          </p>
-
+        <div className="intro">
+          <p className="availability"><span />Open to relocation to Ireland</p>
+          <h1 id="name">Ali Jafari<span>.</span></h1>
+          <p className="role">Senior Backend Engineer <em>· .NET</em></p>
+        </div>
+        <div className="portrait">
+          <img src="/assets/profile.jpg?v=9cb5b56e" alt="Ali Jafari" width="1254" height="1254" fetchpriority="high" />
+        </div>
+        <div className="summary">
+          <p>I build C# APIs and optimise SQL Server queries at Chargoon. Our financial software helps accountants at around 1,500 organisations close their books.</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#projects">
-              Explore my work
-              <ArrowDown size={18} aria-hidden="true" />
-            </a>
-            <a className="button button-secondary" href={profile.linkedin} target="_blank" rel="noreferrer">
-              <Linkedin size={18} aria-hidden="true" />
-              Connect on LinkedIn
-            </a>
+            <a className="button button-primary" href="#projects">View projects <ArrowDown size={17} /></a>
+            <a className="button button-secondary" href={profile.resume} target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={17} /></a>
           </div>
-
-          <div className="hero-meta">
-            <span>
-              <Sparkles size={16} aria-hidden="true" />
-              Open to relocation · Work permit support needed
-            </span>
+          <div className="social">
+            <a href={profile.github}><Github size={17} /> GitHub</a>
+            <a href={profile.linkedin}><Linkedin size={17} /> LinkedIn</a>
+            <a href={`mailto:${profile.email}`}><Mail size={17} /> Email</a>
           </div>
-        </motion.div>
-
-        <motion.aside
-          className="hero-panel"
-          initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
-          animate={reduceMotion ? {} : { opacity: 1, scale: 1 }}
-          transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          aria-label="Professional highlights"
-        >
-          <div className="panel-topline">
-            <span>Engineering snapshot</span>
-            <span className="panel-status">Available</span>
-          </div>
-          <div className="profile-frame">
-            <img
-              className="profile-photo"
-              src="/assets/profile.jpg"
-              alt="Ali Jafari, Senior Backend Engineer"
-              width="1024"
-              height="1024"
-              fetchPriority="high"
-            />
-            <div className="profile-caption">
-              <strong>Ali Jafari</strong>
-              <span>Senior Backend Engineer · .NET</span>
-            </div>
-          </div>
-          <div className="code-window">
-            <div className="code-dots" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
-            <pre>
-              <code>
-                <span className="code-muted">{"// measurable engineering impact"}</span>
-                {"\n"}
-                <span className="code-blue">public</span> <span className="code-blue">record</span> Impact(
-                {"\n  "}
-                <span className="code-green">int</span> Customers = <span className="code-orange">1500</span>,
-                {"\n  "}
-                <span className="code-green">string</span> Validation = <span className="code-yellow">"12s → &lt;1s"</span>,
-                {"\n  "}
-                <span className="code-green">string</span> Focus = <span className="code-yellow">"Reliable APIs"</span>
-                {"\n"});
-              </code>
-            </pre>
-          </div>
-          <div className="panel-stack">
-            {["ASP.NET Core", "SQL Server", "Clean Architecture", "Docker"].map((item) => (
-              <span key={item}>{item}</span>
-            ))}
-          </div>
-        </motion.aside>
+        </div>
       </div>
 
       <div className="container impact-strip">
@@ -453,7 +388,7 @@ function Experience() {
         <SectionHeading
           eyebrow="Experience"
           title="From intern to senior backend engineer"
-          description="From implementation and production support to technical leadership, performance work, and mentoring."
+          description="I joined Chargoon in 2021 and now lead backend feature delivery and mentor junior engineers."
         />
         <div className="timeline">
           {experience.map((role, index) => (
@@ -648,7 +583,7 @@ function Contact() {
         <Reveal className="contact-card">
           <div className="contact-copy">
             <p className="eyebrow">Let’s work together</p>
-            <h2>Looking for a backend engineer who cares about the details?</h2>
+            <h2>Let’s talk about your team.</h2>
             <p>
               I’m looking for a senior .NET backend role in Ireland. I’m ready to
               relocate and will need employer support for an Irish employment permit.
