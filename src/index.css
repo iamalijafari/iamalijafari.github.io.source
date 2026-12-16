@@ -770,7 +770,7 @@ button {
 
 .project-grid {
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -867,13 +867,19 @@ button {
   margin-top: 24px;
 }
 
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin-top: auto;
+  padding-top: 26px;
+}
+
 .project-link {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
   gap: 8px;
-  margin-top: auto;
-  padding-top: 26px;
   color: var(--text);
   font-size: 12px;
   font-weight: 700;

@@ -24,7 +24,7 @@ import {
 const profile = {
   email: "alijafari98.mail@gmail.com",
   github: "https://github.com/iamalijafari",
-  linkedin: "https://www.linkedin.com/in/ali-jafari-545261185",
+  linkedin: "https://www.linkedin.com/in/iamalijafari",
   resume: "/assets/Ali_Jafari_Resume_ATS.pdf",
 };
 
@@ -38,8 +38,8 @@ const navigation = [
 
 const impact = [
   { value: "5+", label: "years in software engineering" },
-  { value: "1,500+", label: "enterprise customers supported" },
-  { value: "78%", label: "faster critical processing" },
+  { value: "~1,500", label: "organisations using the platform" },
+  { value: "<1s", label: "account validation, down from 12s" },
 ];
 
 const experience = [
@@ -91,33 +91,45 @@ const experience = [
 const projects = [
   {
     featured: true,
-    eyebrow: "Featured open-source project",
-    title: "PlannerApp",
+    eyebrow: "Event-driven backend",
+    title: "UrlShortener",
     description:
-      "A production-minded bilingual planning platform that turns long-term goals into structured yearly, monthly, weekly, and daily plans.",
+      "I separated redirect handling from analytics so a retry in the background worker won’t count the same visit twice.",
     highlights: [
-      "Progress dashboard and hierarchical planning",
-      "English/Persian localization with RTL support",
-      "Gregorian and Jalali date handling",
-      "Automated tests, CI, and containerized delivery",
+      "Atomic click updates and a transactional outbox in PostgreSQL",
+      "RabbitMQ consumers that deduplicate events by ID",
+      "Redis caching and OpenTelemetry tracing",
+      "Integration tests with Testcontainers",
     ],
-    stack: [".NET 9", "Next.js 16", "React 19", "PostgreSQL", "Docker"],
-    href: "https://github.com/iamalijafari/PlannerApp",
+    stack: ["ASP.NET Core", "PostgreSQL", "RabbitMQ", "Redis", "Docker"],
+    href: "https://github.com/iamalijafari/UrlShortener",
   },
   {
-    featured: false,
-    eyebrow: "Backend portfolio project",
-    title: "URL Shortener API",
+    eyebrow: "Bilingual web application",
+    title: "PlannerApp",
     description:
-      "A production-inspired URL shortening service designed around clean boundaries, reliable operations, and straightforward deployment.",
+      "I built a planning tool that calculates progress from the most detailed plans, so completing a task never counts its parent twice.",
     highlights: [
-      "Clean Architecture and REST API design",
-      "PostgreSQL persistence and health checks",
-      "Swagger/OpenAPI documentation",
-      "Docker Compose and GitHub Actions CI",
+      "Yearly goals broken down into monthly, weekly and daily plans",
+      "English and Persian layouts with Gregorian and Jalali calendars",
+      "Automated tests for progress calculations",
     ],
-    stack: ["ASP.NET Core", "PostgreSQL", "Docker", "GitHub Actions"],
-    href: "https://github.com/iamalijafari/UrlShortener",
+    stack: ["ASP.NET Core", "Next.js", "PostgreSQL", "Docker"],
+    href: "https://github.com/iamalijafari/PlannerApp",
+    demo: "https://plannerapp-web.onrender.com/",
+  },
+  {
+    eyebrow: "Team prototype · BridgeX",
+    title: "TwinSight",
+    description:
+      "Our team built a prototype to explore how a proposed change, such as guest checkout, could affect other services before implementation.",
+    highlights: [
+      "Maps dependencies across six parts of a simulated store",
+      "Compares a full rollout, a phased release and a delay",
+      "Shows risks, costs and assumptions using sample data",
+    ],
+    stack: ["JavaScript", "Playwright", "GitHub Actions"],
+    href: "https://github.com/iamalijafari/TwinSight",
   },
 ];
 
@@ -310,13 +322,13 @@ function Hero() {
 
           <p className="hero-kicker">Senior Backend Engineer · .NET</p>
           <h1>
-            I build backend systems that stay
-            <span> fast, reliable, and maintainable.</span>
+            I build .NET APIs for
+            <span> financial software.</span>
           </h1>
           <p className="hero-summary">
-            5+ years delivering enterprise software with C#, ASP.NET Core, SQL Server,
-            Dapper, and REST APIs—backed by measurable performance gains and
-            production ownership.
+            I’m Ali Jafari, a backend engineer with 5+ years at Chargoon. I use
+            C#, ASP.NET Core and SQL Server to help accountants validate accounts,
+            process large datasets and close the books at year-end.
           </p>
 
           <div className="hero-actions">
@@ -333,7 +345,7 @@ function Hero() {
           <div className="hero-meta">
             <span>
               <Sparkles size={16} aria-hidden="true" />
-              Critical Skills eligible · Open to relocation
+              Open to relocation · Work permit support needed
             </span>
           </div>
         </motion.div>
@@ -377,7 +389,7 @@ function Hero() {
                 {"\n  "}
                 <span className="code-green">int</span> Customers = <span className="code-orange">1500</span>,
                 {"\n  "}
-                <span className="code-green">string</span> Runtime = <span className="code-yellow">"90s → 20s"</span>,
+                <span className="code-green">string</span> Validation = <span className="code-yellow">"12s → &lt;1s"</span>,
                 {"\n  "}
                 <span className="code-green">string</span> Focus = <span className="code-yellow">"Reliable APIs"</span>
                 {"\n"});
@@ -410,8 +422,8 @@ function About() {
       <div className="container about-layout">
         <SectionHeading
           eyebrow="About"
-          title="Backend engineering grounded in business impact."
-          description="I work where architecture, data, and delivery meet—turning complex requirements into dependable software that teams can operate and extend."
+          title="Making year-end closing work at scale"
+          description="Some customers had so many accounting entries that closing the books timed out. Support engineers had to create the entries directly in the database."
         />
         <Reveal className="about-card">
           <div className="about-card-icon">
@@ -419,14 +431,13 @@ function About() {
           </div>
           <div>
             <p>
-              At Chargoon, I progressed from intern to Senior Backend Engineer while
-              helping maintain and evolve enterprise financial software used by more
-              than 1,500 customers.
+              I split database inserts into batches and ran CPU-intensive mapping
+              steps in parallel. Customers could then generate closing and profit-and-loss
+              entries directly in the application.
             </p>
             <p>
-              My engineering approach favors clear boundaries, observable behavior,
-              thoughtful data access, and practical improvements that make a visible
-              difference in production.
+              In a separate account validation workflow, I changed how we cached
+              account data and reduced response time from about 12 seconds to under one second.
             </p>
           </div>
         </Reveal>
@@ -441,7 +452,7 @@ function Experience() {
       <div className="container">
         <SectionHeading
           eyebrow="Experience"
-          title="A career built through growing ownership."
+          title="From intern to senior backend engineer"
           description="From implementation and production support to technical leadership, performance work, and mentoring."
         />
         <div className="timeline">
@@ -484,8 +495,8 @@ function Projects() {
       <div className="container">
         <SectionHeading
           eyebrow="Selected projects"
-          title="Production thinking, applied end to end."
-          description="Projects chosen to demonstrate API design, architecture, data modeling, testing, CI, deployment, and user-facing product thinking."
+          title="What I’ve built"
+          description="Two personal projects and a team prototype from Chargoon’s Pol innovation event."
         />
         <div className="project-grid">
           {projects.map((project, index) => (
@@ -523,11 +534,17 @@ function Projects() {
                   <span key={technology}>{technology}</span>
                 ))}
               </div>
-              <a className="project-link" href={project.href} target="_blank" rel="noreferrer">
-                <Github size={17} aria-hidden="true" />
-                View repository
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+              <div className="project-actions">
+                <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`View ${project.title} repository`}>
+                  <Github size={17} aria-hidden="true" />
+                  Repository
+                </a>
+                {project.demo && (
+                  <a className="project-link" href={project.demo} target="_blank" rel="noreferrer">
+                    Live demo <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
             </Reveal>
           ))}
         </div>
@@ -542,8 +559,8 @@ function Skills() {
       <div className="container">
         <SectionHeading
           eyebrow="Technical toolkit"
-          title="Built for reliable software delivery."
-          description="A backend-first skill set spanning system design, data performance, automated quality, and production delivery."
+          title="Tools and practices"
+          description="At Chargoon I work primarily with C#, ASP.NET Core, SQL Server and Dapper. My own projects also use PostgreSQL, Redis and RabbitMQ."
         />
         <div className="capability-grid">
           {capabilities.map((capability, index) => {
@@ -575,7 +592,7 @@ function Credentials() {
         <div>
           <SectionHeading
             eyebrow="Credentials"
-            title="Continuous learning, backed by fundamentals."
+            title="Education and certificates"
             description="Formal engineering education and computer-science coursework shape a multidisciplinary approach to problem solving."
           />
           <div className="education-list">
@@ -633,8 +650,8 @@ function Contact() {
             <p className="eyebrow">Let’s work together</p>
             <h2>Looking for a backend engineer who cares about the details?</h2>
             <p>
-              I’m open to backend and software engineering opportunities in Ireland,
-              including roles requiring visa sponsorship and relocation.
+              I’m looking for a senior .NET backend role in Ireland. I’m ready to
+              relocate and will need employer support for an Irish employment permit.
             </p>
             <div className="contact-actions">
               <a className="button button-primary" href={`mailto:${profile.email}`}>
@@ -660,7 +677,7 @@ function Contact() {
               <Linkedin aria-hidden="true" />
               <span>
                 <small>LinkedIn</small>
-                www.linkedin.com/in/ali-jafari-545261185
+                {profile.linkedin.replace("https://", "")}
               </span>
             </a>
             <a href={profile.github} target="_blank" rel="noreferrer">

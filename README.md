@@ -5,7 +5,7 @@ Source for [iamalijafari.github.io](https://iamalijafari.github.io/), a responsi
 ## Highlights
 
 - Senior-level positioning with measurable enterprise impact
-- Selected project case studies for PlannerApp and URL Shortener API
+- Selected project case studies for UrlShortener, PlannerApp and TwinSight
 - Experience timeline, technical capabilities, education, and verified certificates
 - Responsive navigation, accessible semantics, reduced-motion support, and SEO metadata
 - Automated deployment to the GitHub Pages repository after changes reach `master`
