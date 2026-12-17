@@ -90,20 +90,6 @@ const experience = [
 const projects = [
   {
     featured: true,
-    eyebrow: "Event-driven backend",
-    title: "UrlShortener",
-    description:
-      "I separated redirect handling from analytics so a retry in the background worker won’t count the same visit twice.",
-    highlights: [
-      "Atomic click updates and a transactional outbox in PostgreSQL",
-      "RabbitMQ consumers that deduplicate events by ID",
-      "Redis caching and OpenTelemetry tracing",
-      "Integration tests with Testcontainers",
-    ],
-    stack: ["ASP.NET Core", "PostgreSQL", "RabbitMQ", "Redis", "Docker"],
-    href: "https://github.com/iamalijafari/UrlShortener",
-  },
-  {
     eyebrow: "Distributed inventory demo",
     title: "Fold & Field",
     description:
@@ -116,6 +102,20 @@ const projects = [
     ],
     stack: ["ASP.NET Core", "PostgreSQL", "RabbitMQ", "Docker Compose"],
     href: "https://github.com/iamalijafari/inventory-reservation-store",
+  },
+  {
+    eyebrow: "Event-driven backend",
+    title: "UrlShortener",
+    description:
+      "I separated redirect handling from analytics so a retry in the background worker won’t count the same visit twice.",
+    highlights: [
+      "Atomic click updates and a transactional outbox in PostgreSQL",
+      "RabbitMQ consumers that deduplicate events by ID",
+      "Redis caching and OpenTelemetry tracing",
+      "Integration tests with Testcontainers",
+    ],
+    stack: ["ASP.NET Core", "PostgreSQL", "RabbitMQ", "Redis", "Docker"],
+    href: "https://github.com/iamalijafari/UrlShortener",
   },
   {
     eyebrow: "Bilingual web application",
