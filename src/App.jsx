@@ -104,6 +104,20 @@ const projects = [
     href: "https://github.com/iamalijafari/UrlShortener",
   },
   {
+    eyebrow: "Distributed inventory demo",
+    title: "Fold & Field",
+    description:
+      "I built a small stationery storefront to show how concurrent orders can reserve the last items without overselling.",
+    highlights: [
+      "Separate Orders and Inventory services with PostgreSQL",
+      "Atomic stock updates and reservations in one transaction",
+      "Transactional outbox and duplicate-safe RabbitMQ processing",
+      "Docker Compose demo and broker replacement check in CI",
+    ],
+    stack: ["ASP.NET Core", "PostgreSQL", "RabbitMQ", "Docker Compose"],
+    href: "https://github.com/iamalijafari/inventory-reservation-store",
+  },
+  {
     eyebrow: "Bilingual web application",
     title: "PlannerApp",
     description:
@@ -431,7 +445,7 @@ function Projects() {
         <SectionHeading
           eyebrow="Selected projects"
           title="What I’ve built"
-          description="Two personal projects and a team prototype from Chargoon’s Pol innovation event."
+          description="Three personal projects and a team prototype from Chargoon’s Pol innovation event."
         />
         <div className="project-grid">
           {projects.map((project, index) => (
