@@ -143,6 +143,7 @@ const projects = [
     ],
     stack: ["JavaScript", "Playwright", "GitHub Actions"],
     href: "https://github.com/iamalijafari/TwinSight",
+    demo: "https://twinsight.pages.dev/",
   },
 ];
 
