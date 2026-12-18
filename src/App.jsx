@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
+
 import {
-  ArrowDown,
   ArrowUpRight,
   Award,
   BriefcaseBusiness,
@@ -14,16 +13,14 @@ import {
   Layers3,
   Linkedin,
   Mail,
-  Menu,
   Server,
-  X,
 } from "lucide-react";
 
 const profile = {
   email: "alijafari98.mail@gmail.com",
   github: "https://github.com/iamalijafari",
   linkedin: "https://www.linkedin.com/in/iamalijafari",
-  resume: "/assets/Ali_Jafari_Resume_ATS.pdf?v=ff975854",
+  resume: "./assets/Ali_Jafari_Resume_ATS.pdf?v=ff975854",
 };
 
 const navigation = [
@@ -38,7 +35,7 @@ const navigation = [
 const impact = [
   { value: "5+", label: "years in software engineering" },
   { value: "~1,500", label: "organisations using the platform" },
-  { value: "<1s", label: "account validation, down from 12s" },
+  { value: "≈345 ms", label: "account-code validation stored procedure on one slow test case, down from 27.9 s" },
 ];
 
 const experience = [
@@ -231,20 +228,8 @@ const education = [
   },
 ];
 
-function Reveal({ children, className = "", delay = 0 }) {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      className={className}
-      initial={reduceMotion ? false : { opacity: 0.85, y: 10 }}
-      whileInView={reduceMotion ? {} : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+function Reveal({ children, className = "" }) {
+  return <div className={className}>{children}</div>;
 }
 
 function SectionHeading({ eyebrow, title, description }) {
@@ -258,112 +243,21 @@ function SectionHeading({ eyebrow, title, description }) {
 }
 
 function Header() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const onResize = () => {
-      if (window.innerWidth > 900) setOpen(false);
-    };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const escape = (event) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        document.querySelector(".menu-button")?.focus();
-      }
-    };
-    document.addEventListener("keydown", escape);
-    return () => document.removeEventListener("keydown", escape);
-  }, [open]);
-
-  const closeMenu = () => setOpen(false);
-
-  return (
-    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="nav-shell">
-        <a className="brand" href="#home" onClick={closeMenu} aria-label="Ali Jafari, home">
-          <span>AJ</span>
-          <strong>Ali Jafari</strong>
-        </a>
-
-        <nav id="mobile-navigation" className={open ? "nav-links is-open" : "nav-links"} aria-label="Main navigation">
-          {navigation.map(([label, id]) => (
-            <a key={id} href={`#${id}`} onClick={closeMenu}>
-              {label}
-            </a>
-          ))}
-          <a className="nav-resume" href={profile.resume} target="_blank" rel="noreferrer">
-            <Download size={16} aria-hidden="true" />
-            Résumé
-          </a>
-        </nav>
-
-        <button
-          className="menu-button"
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-          aria-label={open ? "Close navigation" : "Open navigation"}
-          onClick={() => {
-            if (!open) requestAnimationFrame(() => document.querySelector("#mobile-navigation a")?.focus());
-            setOpen((value) => !value);
-          }}
-        >
-          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </button>
-      </div>
-    </header>
-  );
+  return <header className="mast"><a className="signature" href="#home" aria-label="Ali Jafari, home">aj.</a>
+    <nav aria-label="Career links"><a href={profile.resume}>Résumé</a><a href={profile.github}>GitHub</a><a href="#contact">Contact</a></nav>
+  </header>;
 }
 
 function Hero() {
-  return (
-    <section id="home" className="hero" aria-labelledby="name">
-      <div className="container hero-layout">
-        <div className="intro">
-          <p className="availability"><span />Open to relocation to Ireland</p>
-          <h1 id="name">Ali Jafari<span>.</span></h1>
-          <p className="role">Senior Backend Engineer <em>· .NET</em></p>
-        </div>
-        <div className="portrait">
-          <img src="/assets/profile.jpg?v=9cb5b56e" alt="Ali Jafari" width="1254" height="1254" fetchpriority="high" />
-        </div>
-        <div className="summary">
-          <p>I build C# APIs and optimise SQL Server queries at Chargoon. Our financial software helps accountants at around 1,500 organisations close their books.</p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#projects">View projects <ArrowDown size={17} /></a>
-            <a className="button button-secondary" href={profile.resume} target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={17} /></a>
-          </div>
-          <div className="social">
-            <a href={profile.github}><Github size={17} /> GitHub</a>
-            <a href={profile.linkedin}><Linkedin size={17} /> LinkedIn</a>
-            <a href={`mailto:${profile.email}`}><Mail size={17} /> Email</a>
-          </div>
-        </div>
+  return <section id="home" className="opening" aria-labelledby="name">
+    <div className="cover"><div className="image-window"><img src="./assets/profile.jpg?v=9cb5b56e" alt="Ali Jafari" /></div>
+      <div className="cover-copy"><p className="role">Senior Backend Engineer (.NET)</p><h1 id="name">Ali<br/> Jafari.</h1>
+        <p className="bio">I build C# APIs and optimise SQL Server queries at Chargoon. Our financial software helps accountants at around 1,500 organisations close their books.</p>
+        <a className="work-link" href="#projects">Selected work ↓</a>
       </div>
-
-      <div className="container impact-strip">
-        {impact.map((item, index) => (
-          <Reveal className="impact-item" delay={index * 0.08} key={item.label}>
-            <strong>{item.value}</strong>
-            <span>{item.label}</span>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
+      <p className="location">Tehran, Iran <span>Open to relocation to Ireland</span></p>
+    </div>
+  </section>;
 }
 
 function About() {
@@ -386,8 +280,8 @@ function About() {
               entries directly in the application.
             </p>
             <p>
-              In a separate account validation workflow, I changed how we cached
-              account data and reduced response time from about 12 seconds to under one second.
+              On one slow test case, reusing the hierarchy traversal reduced account-code
+              validation stored-procedure execution from 27.9 s to about 345 ms.
             </p>
           </div>
         </Reveal>
@@ -439,68 +333,52 @@ function Experience() {
   );
 }
 
+const papers = [[236,219,231], [234,197,154], [213,224,191], [200,201,230]];
+
 function Projects() {
-  return (
-    <section id="projects" className="section">
-      <div className="container">
-        <SectionHeading
-          eyebrow="Selected projects"
-          title="What I’ve built"
-          description="Three personal projects and a team prototype from Chargoon’s Pol innovation event."
-        />
-        <div className="project-grid">
-          {projects.map((project, index) => (
-            <Reveal
-              className={`project-card ${project.featured ? "project-featured" : ""}`}
-              delay={index * 0.08}
-              key={project.title}
-            >
-              <div className="project-card-top">
-                <div>
-                  <p className="project-eyebrow">{project.eyebrow}</p>
-                  <h3>{project.title}</h3>
-                </div>
-                <a
-                  className="icon-link"
-                  href={project.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`View ${project.title} on GitHub`}
-                >
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
-              </div>
-              <p className="project-description">{project.description}</p>
-              <ul className="project-highlights">
-                {project.highlights.map((highlight) => (
-                  <li key={highlight}>
-                    <Check size={15} aria-hidden="true" />
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-              <div className="tag-list">
-                {project.stack.map((technology) => (
-                  <span key={technology}>{technology}</span>
-                ))}
-              </div>
-              <div className="project-actions">
-                <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`View ${project.title} repository`}>
-                  <Github size={17} aria-hidden="true" />
-                  Repository
-                </a>
-                {project.demo && (
-                  <a className="project-link" href={project.demo} target="_blank" rel="noreferrer">
-                    Live demo <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <section id="projects" className="work" aria-labelledby="work-heading">
+    <h2 id="work-heading">Selected work</h2>
+    {projects.map((item,i)=><article className="spread" key={item.title}>
+      <div className="spread-head"><span>{String(i+1).padStart(2,"0")} / 04</span><span>{item.eyebrow}</span></div>
+      <h3>{item.title}</h3><div className="project-body"><p>{item.description}</p>
+      <div><p>{i === 0 ? "In a local Inventory API test, ten requests each asked for all three units. One succeeded, nine returned HTTP 409, and stock reached zero." : item.highlights[0]}</p>
+      <div className="links"><a href={item.href}>Repository</a>{item.demo && <a href={item.demo}>Live demo</a>}</div></div></div>
+    </article>)}
+  </section>;
+}
+
+// Native scrolling drives one photographic crop and a continuous colour field.
+function useComposition(container) {
+  useEffect(()=>{
+    const root=container.current, opening=root.querySelector(".opening");
+    const work=root.querySelector(".work"), spreads=[...work.querySelectorAll(".spread")];
+    const motion=matchMedia("(prefers-reduced-motion: reduce)");
+    const clamp=n=>Math.max(0,Math.min(1,n));
+    let frame=0;
+    function paint(){
+      frame=0;
+      if(motion.matches){root.style.removeProperty("--open");return;}
+      const rect=opening.getBoundingClientRect();
+      root.style.setProperty("--open",clamp(-rect.top/(innerHeight*.48)).toFixed(4));
+      const line=innerHeight*.48;
+      let color=papers[0];
+      spreads.forEach((el,i)=>{
+        const box=el.getBoundingClientRect();
+        const t=clamp((line-box.top)/box.height);
+        el.style.setProperty("--sweep", clamp((innerHeight-box.top)/(innerHeight+box.height)).toFixed(4));
+        if(i<papers.length-1 && box.top<=line)
+          color=papers[i].map((c,j)=>Math.round(c+(papers[i+1][j]-c)*t));
+      });
+      work.style.setProperty("--sheet",color.join(" "));
+    }
+    function schedule(){if(!frame)frame=requestAnimationFrame(paint);}
+    paint();
+    window.addEventListener("scroll",schedule,{passive:true});
+    window.addEventListener("resize",schedule);
+    motion.addEventListener("change",schedule);
+    return ()=>{cancelAnimationFrame(frame);window.removeEventListener("scroll",schedule);
+      window.removeEventListener("resize",schedule);motion.removeEventListener("change",schedule);};
+  },[container]);
 }
 
 function Skills() {
@@ -670,17 +548,21 @@ function Footer() {
 }
 
 export default function App() {
+  const main = useRef(null);
+  useComposition(main);
   return (
     <>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
       <Header />
-      <main id="main-content">
+      <main id="main-content" ref={main} tabIndex="-1">
         <Hero />
-        <About />
-        <Experience />
         <Projects />
+        <nav className="contents" aria-label="Portfolio sections">{navigation.map(([label,id])=><a key={id} href={"#"+id}>{label}</a>)}</nav>
+        <About />
+        <div className="impact-band">{impact.map(item=><p key={item.label}><b>{item.value}</b> {item.label}</p>)}</div>
+        <Experience />
         <Skills />
         <Credentials />
         <Contact />
