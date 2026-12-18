@@ -38,49 +38,22 @@ const impact = [
   { value: "≈345 ms", label: "account-code validation stored procedure on one slow test case, down from 27.9 s" },
 ];
 
-const experience = [
+const employers = [
   {
-    period: "Feb 2026 — Present",
-    role: "Senior Backend Engineer (.NET)",
-    company: "Chargoon",
-    description:
-      "Leading backend delivery for enterprise financial systems, from technical design through production deployment.",
-    achievements: [
-      "Led a government tax-service integration and delivered 10+ production API endpoints.",
-      "Reduced a timeout-prone process from 90 seconds to 20 seconds through SQL optimization and parallelization.",
-      "Worked with infrastructure engineers to halve logical database reads for a paginated query.",
-      "Mentor engineers through code reviews, onboarding, and maintainability-focused refactoring.",
+    name: "Chargoon",
+    roles: [
+      ["Feb 2026 — Present", "Senior Backend Engineer (.NET)", "I lead accounting feature delivery and build REST APIs with C#, ASP.NET Core, Dapper and SQL Server. I tune queries and stored procedures, troubleshoot production issues, review code and mentor engineers."],
+      ["Mar 2023 — Feb 2026", "Mid-level Back-End Web Developer", "I built financial APIs, worked on authentication and third-party integrations, optimized SQL and Dapper queries, and debugged production issues."],
+      ["Sep 2021 — Mar 2023", "Junior Back-End Web Developer", "I developed ASP.NET Core endpoints, worked on SQL Server and authentication, and fixed defects with senior engineers."],
+      ["Jan — Aug 2021", "Back End Trainee (C#/.NET & ASP.NET Core)", "I trained in backend development with C# and ASP.NET Core."],
     ],
+    note: "Some customers’ year-end closing runs timed out. I batched database inserts and parallelized the mapping step so accountants could generate closing and profit-and-loss entries in the application.",
   },
   {
-    period: "Mar 2023 — Feb 2026",
-    role: "Mid-Level Backend Engineer (.NET)",
-    company: "Chargoon",
-    description:
-      "Built and maintained ASP.NET Core APIs and high-volume data access for complex enterprise workflows.",
-    achievements: [
-      "Optimized SQL Server and Dapper-based data access for performance and reliability.",
-      "Resolved production issues across large customer databases and modernized legacy services.",
+    name: "Sarvak Drilling Services",
+    roles: [
+      ["Sep 2019 — Oct 2020", "Windows Forms Developer (part-time)", "I developed internal VB.NET and Windows Forms applications backed by relational databases."],
     ],
-  },
-  {
-    period: "Jan 2021 — Mar 2023",
-    role: "Backend Engineer — Intern to Junior",
-    company: "Chargoon",
-    description:
-      "Progressed from internship to backend ownership while delivering features for production enterprise applications.",
-    achievements: [
-      "Implemented ASP.NET Core features, including authentication and authorization.",
-      "Supported debugging, automated testing, production fixes, and feature delivery.",
-    ],
-  },
-  {
-    period: "Sep 2019 — Oct 2020",
-    role: "Windows Forms Developer (VB.NET)",
-    company: "Sarvak Drilling Services",
-    description:
-      "Developed internal desktop applications and relational-database workflows that automated business processes.",
-    achievements: [],
   },
 ];
 
@@ -90,7 +63,7 @@ const projects = [
     eyebrow: "Distributed inventory demo",
     title: "Fold & Field",
     description:
-      "I built a small stationery storefront to show how concurrent orders can reserve the last items without overselling.",
+      "To prevent overselling, the storefront’s Inventory service claims stock and writes each reservation in one PostgreSQL transaction.",
     highlights: [
       "Separate Orders and Inventory services with PostgreSQL",
       "Atomic stock updates and reservations in one transaction",
@@ -106,7 +79,7 @@ const projects = [
     description:
       "I separated redirect handling from analytics so a retry in the background worker won’t count the same visit twice.",
     highlights: [
-      "Atomic click updates and a transactional outbox in PostgreSQL",
+      "A PostgreSQL outbox records the event. RabbitMQ consumers use its ID to discard repeat deliveries.",
       "RabbitMQ consumers that deduplicate events by ID",
       "Redis caching and OpenTelemetry tracing",
       "Integration tests with Testcontainers",
@@ -120,7 +93,7 @@ const projects = [
     description:
       "I built a planning tool that calculates progress from the most detailed plans, so completing a task never counts its parent twice.",
     highlights: [
-      "Yearly goals broken down into monthly, weekly and daily plans",
+      "Tests check progress calculations across daily, weekly, monthly and yearly plans.",
       "English and Persian layouts with Gregorian and Jalali calendars",
       "Automated tests for progress calculations",
     ],
@@ -132,9 +105,9 @@ const projects = [
     eyebrow: "Team prototype · BridgeX",
     title: "TwinSight",
     description:
-      "Our team built a prototype to explore how a proposed change, such as guest checkout, could affect other services before implementation.",
+      "Our team mapped dependencies across six parts of a simulated store to compare rollout options.",
     highlights: [
-      "Maps dependencies across six parts of a simulated store",
+      "I coordinated BridgeX and contributed to the documentation and presentation.",
       "Compares a full rollout, a phased release and a delay",
       "Shows risks, costs and assumptions using sample data",
     ],
@@ -220,6 +193,7 @@ const education = [
     degree: "M.Sc. Biotechnology",
     school: "Amirkabir University of Technology",
     period: "2021 — 2024",
+    thesis: "For my thesis, I built software to tune and compare machine-learning models that predict date-palm residue pretreatment outcomes and volatile fatty acid yields.",
   },
   {
     degree: "B.Eng. Chemical Engineering",
@@ -264,27 +238,11 @@ function About() {
   return (
     <section id="about" className="section">
       <div className="container about-layout">
-        <SectionHeading
-          eyebrow="About"
-          title="Making year-end closing work at scale"
-          description="Some customers had so many accounting entries that closing the books timed out. Support engineers had to create the entries directly in the database."
-        />
-        <Reveal className="about-card">
-          <div className="about-card-icon">
-            <BriefcaseBusiness aria-hidden="true" />
-          </div>
-          <div>
-            <p>
-              I split database inserts into batches and ran CPU-intensive mapping
-              steps in parallel. Customers could then generate closing and profit-and-loss
-              entries directly in the application.
-            </p>
-            <p>
-              On one slow test case, reusing the hierarchy traversal reduced account-code
-              validation stored-procedure execution from 27.9 s to about 345 ms.
-            </p>
-          </div>
-        </Reveal>
+        <SectionHeading eyebrow="About" title="I build and optimize financial software." />
+        <div>
+          <p>I work on Chargoon’s accounting software, where a single workflow can touch a large volume of financial records. I build REST APIs in C# and ASP.NET Core and use Dapper and SQL Server to keep those workflows responsive.</p>
+          <p>My work also takes me into production to trace failures, review query plans and find out why a workflow slows down. I review code and mentor engineers on the team.</p>
+        </div>
       </div>
     </section>
   );
@@ -293,42 +251,19 @@ function About() {
 function Experience() {
   return (
     <section id="experience" className="section section-muted">
-      <div className="container">
-        <SectionHeading
-          eyebrow="Experience"
-          title="From intern to senior backend engineer"
-          description="I joined Chargoon in 2021 and now lead backend feature delivery and mentor junior engineers."
-        />
-        <div className="timeline">
-          {experience.map((role, index) => (
-            <Reveal className="timeline-item" delay={index * 0.06} key={`${role.role}-${role.period}`}>
-              <div className="timeline-marker" aria-hidden="true">
-                <span />
-              </div>
-              <div className="timeline-period">{role.period}</div>
-              <article className="timeline-card">
-                <div className="timeline-title">
-                  <div>
-                    <h3>{role.role}</h3>
-                    <p>{role.company} · Tehran, Iran</p>
-                  </div>
-                </div>
-                <p className="timeline-description">{role.description}</p>
-                {role.achievements.length > 0 && (
-                  <ul>
-                    {role.achievements.map((achievement) => (
-                      <li key={achievement}>
-                        <Check size={16} aria-hidden="true" />
-                        <span>{achievement}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </article>
-            </Reveal>
+      <SectionHeading eyebrow="Experience" title="My path in backend engineering" />
+      {employers.map(({ name, roles, note }) => (
+        <section className="employer" key={name}>
+          <h3>{name}</h3>
+          {roles.map(([period, title, description]) => (
+            <article className="timeline-item" key={period}>
+              <p className="timeline-period">{period}</p>
+              <div><h4>{title}</h4><p>{description}</p></div>
+            </article>
           ))}
-        </div>
-      </div>
+          {note && <p className="closing-note"><strong>Year-end closing</strong> {note}</p>}
+        </section>
+      ))}
     </section>
   );
 }
@@ -433,6 +368,7 @@ function Credentials() {
                   <h3>{item.degree}</h3>
                   <p>{item.school}</p>
                   <span>{item.period}</span>
+                  {item.thesis && <p>{item.thesis}</p>}
                 </div>
               </Reveal>
             ))}
