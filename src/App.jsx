@@ -72,6 +72,7 @@ const projects = [
     ],
     stack: ["ASP.NET Core", "PostgreSQL", "RabbitMQ", "Docker Compose"],
     href: "https://github.com/iamalijafari/inventory-reservation-store",
+    failureLab: "https://failure-lab.iamalijafari.chatgpt.site",
   },
   {
     eyebrow: "Event-driven backend",
@@ -277,7 +278,7 @@ function Projects() {
       <div className="spread-head"><span>{String(i+1).padStart(2,"0")} / 04</span><span>{item.eyebrow}</span></div>
       <h3>{item.title}</h3><div className="project-body"><p>{item.description}</p>
       <div><p>{i === 0 ? "In a local Inventory API test, ten requests each asked for all three units. One succeeded, nine returned HTTP 409, and stock reached zero." : item.highlights[0]}</p>
-      <div className="links"><a href={item.href}>Repository</a>{item.demo && <a href={item.demo}>Live demo</a>}</div></div></div>
+      <div className="links"><a href={item.href}>Repository</a>{item.demo && <a href={item.demo}>Live demo</a>}{item.failureLab && <a href={item.failureLab}>Explore Failure Lab</a>}</div></div></div>
     </article>)}
   </section>;
 }
