@@ -116,6 +116,18 @@ const projects = [
     href: "https://github.com/iamalijafari/TwinSight",
     demo: "https://twinsight.pages.dev/",
   },
+  {
+    eyebrow: "Personal distributed systems lab",
+    title: "Distributed Store Lab",
+    description:
+      "I built an original .NET 10 checkout demo with five service processes, simulated payments and Saga compensation, using Clean Architecture inspired by AUA.",
+    highlights: [
+      "With Dapper/PostgreSQL, RabbitMQ, transactional outbox/inbox and resilient HTTP, I verified broker and service outages, duplicate deliveries and concurrent stock reservations locally.",
+      "Dapper and PostgreSQL with explicit transactional SQL",
+    ],
+    stack: [".NET 10", "Dapper", "PostgreSQL", "RabbitMQ", "Docker Compose"],
+    href: "https://github.com/iamalijafari/distributed-store-lab",
+  },
 ];
 
 const capabilities = [
@@ -269,13 +281,13 @@ function Experience() {
   );
 }
 
-const papers = [[236,219,231], [234,197,154], [213,224,191], [200,201,230]];
+const papers = [[236,219,231], [234,197,154], [213,224,191], [200,201,230], [218,227,232]];
 
 function Projects() {
   return <section id="projects" className="work" aria-labelledby="work-heading">
     <h2 id="work-heading">Selected work</h2>
     {projects.map((item,i)=><article className="spread" key={item.title}>
-      <div className="spread-head"><span>{String(i+1).padStart(2,"0")} / 04</span><span>{item.eyebrow}</span></div>
+      <div className="spread-head"><span>{String(i+1).padStart(2,"0")} / {String(projects.length).padStart(2,"0")}</span><span>{item.eyebrow}</span></div>
       <h3>{item.title}</h3><div className="project-body"><p>{item.description}</p>
       <div><p>{i === 0 ? "In a local Inventory API test, ten requests each asked for all three units. One succeeded, nine returned HTTP 409, and stock reached zero." : item.highlights[0]}</p>
       <div className="links"><a href={item.href}>Repository</a>{item.demo && <a href={item.demo}>Live demo</a>}{item.failureLab && <a href={item.failureLab}>Explore Failure Lab</a>}</div></div></div>
