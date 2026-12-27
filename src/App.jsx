@@ -122,7 +122,7 @@ const projects = [
     description:
       "I built an original .NET 10 checkout demo with five service processes, simulated payments and Saga compensation, using Clean Architecture inspired by AUA.",
     highlights: [
-      "With Dapper/PostgreSQL, RabbitMQ, transactional outbox/inbox and resilient HTTP, I verified broker and service outages, duplicate deliveries and concurrent stock reservations locally.",
+      "Dapper/PostgreSQL, RabbitMQ, transactional outbox/inbox and resilient HTTP. Local tests covered broker/service outages, duplicate requests and concurrent reservations; CI verified RabbitMQ redelivery.",
       "Dapper and PostgreSQL with explicit transactional SQL",
     ],
     stack: [".NET 10", "Dapper", "PostgreSQL", "RabbitMQ", "Docker Compose"],
